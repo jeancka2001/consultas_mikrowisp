@@ -1,0 +1,57 @@
+COMO USAR LA API
+
+1) Instalar dependencias
+npm install
+
+2) Configurar base de datos
+- Crear archivo .env
+- Configurar host, puerto, usuario, password y nombre de la base
+
+3) Iniciar API
+npm start
+
+4) Endpoint base
+- GET http://localhost:3000/
+
+5) Servicios de login
+- GET http://localhost:3000/api/login
+- GET http://localhost:3000/api/login?search=admin
+- GET http://localhost:3000/api/login?estado=1
+- GET http://localhost:3000/api/login/usuario/jeancarlos
+- POST http://localhost:3000/api/login/id
+	Body JSON: { "id": 111 }
+
+6) Servicios de usuarios
+- GET http://localhost:3000/api/usuarios
+- GET http://localhost:3000/api/usuarios?search=juan
+- GET http://localhost:3000/api/usuarios/5470
+
+7) Servicios de facturas
+- GET http://localhost:3000/api/facturas
+- GET http://localhost:3000/api/facturas?estado=No%20pagado
+- GET http://localhost:3000/api/facturas?search=282573
+- GET http://localhost:3000/api/facturas/282573
+
+8) Reporte principal
+- GET http://localhost:3000/api/reporte
+- GET http://localhost:3000/api/reporte?vencido=true
+- GET http://localhost:3000/api/reporte?estado=ACTIVO
+- GET http://localhost:3000/api/reporte?estado_factura=No%20pagado
+- GET http://localhost:3000/api/reporte?dias_para_vencer=3
+
+Filtros de /api/reporte
+- limit
+- estado
+- estado_factura
+- dias_para_vencer
+- vencido=true
+
+9) Reportes adicionales
+- GET http://localhost:3000/api/reporte/activos
+- GET http://localhost:3000/api/reporte/suspendidos
+- GET http://localhost:3000/api/reporte/por-caducar
+- GET http://localhost:3000/api/reporte/por-caducar?dias=5
+
+10) Nota sobre limit
+- Si no envias limit, devuelve todos los registros que cumplan filtros.
+- Si envias limit, el maximo permitido es 100.
